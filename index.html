@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Shield - Learn Cybersecurity & Stay Safe Online</title>
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Cyber Shield is a beginner-friendly educational platform designed to teach you about cybersecurity threats, strong passwords, phishing awareness, and online safety.">
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="nav-logo">
+                <i class="fa-solid fa-shield-halved logo-shield"></i>
+                <div class="logo-text">Cyber<span>Shield</span></div>
+            </a>
+            
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li class="nav-item active"><a href="index.html" id="link-home">Home</a></li>
+                <li class="nav-item"><a href="threats.html" id="link-threats">Threats</a></li>
+                <li class="nav-item"><a href="passwords.html" id="link-passwords">Passwords</a></li>
+                <li class="nav-item"><a href="phishing.html" id="link-phishing">Phishing</a></li>
+                <li class="nav-item"><a href="contact.html" id="link-contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <img src="images/hero-banner.jpg" alt="Cyber Shield operations dashboard background">
+        </div>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="status-dot"></span>
+                        Educational Hub Open
+                    </div>
+                    <h1 class="hero-title">Your Digital Armor in a <span>Connected World</span></h1>
+                    <p class="hero-desc">Welcome to Cyber Shield. The web is full of possibilities, but also hidden threats. Discover how to identify digital risks, create unbreakable credentials, and outsmart online scammers.</p>
+                    <div class="hero-buttons">
+                        <a href="threats.html" class="btn btn-primary" id="hero-btn-start">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="phishing.html#quiz-section" class="btn btn-secondary" id="hero-btn-quiz">Take the Quiz <i class="fa-solid fa-graduation-cap"></i></a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-shield-icon">
+                        <i class="fa-solid fa-shield-virus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="section" id="intro-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Cybersecurity Matters</h2>
+                <p class="section-subtitle">Understanding cybersecurity isn't just for IT professionals anymore. It is a vital life skill in the modern digital age.</p>
+            </div>
+            
+            <div class="intro-grid">
+                <div class="glass-card" id="card-intro-what">
+                    <div class="nav-card-icon" style="background: rgba(189, 0, 255, 0.1); border-color: rgba(189, 0, 255, 0.2); color: var(--neon-purple);">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <h3 class="nav-card-title">What is Cybersecurity?</h3>
+                    <p class="nav-card-desc">Cybersecurity is the practice of protecting networks, devices, programs, and data from digital attacks, damage, or unauthorized access. It aims to reduce the risk of cyber attacks and protect organizations and individuals from the deliberate exploitation of systems.</p>
+                </div>
+                <div class="glass-card" id="card-intro-why">
+                    <div class="nav-card-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h3 class="nav-card-title">The Cost of Ignorance</h3>
+                    <p class="nav-card-desc">From personal bank accounts and identity theft to massive database breaches, the consequences of poor digital hygiene are severe. Learning the fundamentals helps secure your private documents, protects your finances, and preserves your peace of mind online.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Navigation Cards -->
+    <section class="section" id="navigation-cards" style="background: rgba(10, 15, 36, 0.3);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Explore Cyber Safety</h2>
+                <p class="section-subtitle">Select a module below to start learning about key security practices.</p>
+            </div>
+            
+            <div class="nav-cards-grid">
+                <!-- Threat Module -->
+                <div class="glass-card nav-card" id="nav-card-threats">
+                    <div>
+                        <div class="nav-card-icon" style="background: rgba(255, 23, 68, 0.1); border-color: rgba(255, 23, 68, 0.2); color: var(--color-danger);">
+                            <img src="images/threat-icon.png" alt="Threat Icon">
+                        </div>
+                        <h3 class="nav-card-title">Common Cyber Threats</h3>
+                        <p class="nav-card-desc">Learn about the malicious software and engineering tricks hackers use to hijack systems and harvest personal data, including malware, spyware, and ransomware.</p>
+                    </div>
+                    <a href="threats.html" class="nav-card-link" id="nav-link-threats-card">Explore Threats <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+                
+                <!-- Password Module -->
+                <div class="glass-card nav-card" id="nav-card-passwords">
+                    <div>
+                        <div class="nav-card-icon">
+                            <img src="images/password-icon.png" alt="Password Icon">
+                        </div>
+                        <h3 class="nav-card-title">Password Security</h3>
+                        <p class="nav-card-desc">Discover the secrets of bulletproof passwords, learn why multi-factor authentication (MFA) is essential, and test your own codes in our interactive strength checker.</p>
+                    </div>
+                    <a href="passwords.html" class="nav-card-link" id="nav-link-passwords-card">Master Passwords <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+                
+                <!-- Phishing Module -->
+                <div class="glass-card nav-card" id="nav-card-phishing">
+                    <div>
+                        <div class="nav-card-icon" style="background: rgba(189, 0, 255, 0.1); border-color: rgba(189, 0, 255, 0.2); color: var(--neon-purple);">
+                            <img src="images/phishing-icon.png" alt="Phishing Icon">
+                        </div>
+                        <h3 class="nav-card-title">Phishing Awareness</h3>
+                        <p class="nav-card-desc">Scammers send fake messages that look completely real. Learn to spot red flags, see real-world smishing examples, and take our interactive phishing detection test.</p>
+                    </div>
+                    <a href="phishing.html" class="nav-card-link" id="nav-link-phishing-card">Outsmart Scams <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Tips Section -->
+    <section class="section" id="featured-tips">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Essential Quick Tips</h2>
+                <p class="section-subtitle">Instantly improve your security today by adopting these simple cyber safety habits.</p>
+            </div>
+            
+            <div class="tips-container">
+                <div class="glass-card" id="tips-box">
+                    <div style="display: flex; flex-direction: column; gap: 35px;">
+                        <!-- Tip 1 -->
+                        <div class="tip-card" id="tip-1">
+                            <div class="tip-number">01</div>
+                            <div class="tip-content">
+                                <h3>Keep Software Updated</h3>
+                                <p>Software developers frequently release updates to patch security vulnerabilities. Enabling auto-updates for your operating system, apps, and browsers cuts off easy entry points for hackers.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Tip 2 -->
+                        <div class="tip-card" id="tip-2">
+                            <div class="tip-number">02</div>
+                            <div class="tip-content">
+                                <h3>Beware of Public Wi-Fi</h3>
+                                <p>Unsecured public networks (like those in coffee shops or airports) are easy targets for eavesdropping. Avoid logging into bank accounts or sharing sensitive data on public networks without a VPN.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Tip 3 -->
+                        <div class="tip-card" id="tip-3">
+                            <div class="tip-number">03</div>
+                            <div class="tip-content">
+                                <h3>Back Up Critical Data</h3>
+                                <p>Whether due to a malware attack or device damage, data loss can happen. Keep regular, encrypted backups of your important files on external drives or reputable cloud services.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand" id="footer-brand">
+                    <h3>Cyber<span>Shield</span></h3>
+                    <p>Building digital resilience through beginner-friendly, high-impact cybersecurity education.</p>
+                    <div class="footer-status-box" id="system-status-container">
+                        <div class="status-indicator">
+                            <span class="status-pulse-dot"></span>
+                            System Status: Secure
+                        </div>
+                        <div class="footer-status-desc">All safety modules are updated with current 2026 intelligence guidelines.</div>
+                    </div>
+                </div>
+                
+                <div class="footer-col" id="footer-col-nav">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" id="footer-link-home">Home</a></li>
+                        <li><a href="threats.html" id="footer-link-threats">Threats Module</a></li>
+                        <li><a href="passwords.html" id="footer-link-passwords">Passwords Module</a></li>
+                        <li><a href="phishing.html" id="footer-link-phishing">Phishing Module</a></li>
+                        <li><a href="contact.html" id="footer-link-contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" id="footer-col-topics">
+                    <h4>Key Topics</h4>
+                    <ul class="footer-links">
+                        <li><a href="threats.html#malware" id="footer-topic-malware">Malware & Ransomware</a></li>
+                        <li><a href="passwords.html#checker-section" id="footer-topic-checker">Password Checker</a></li>
+                        <li><a href="phishing.html#quiz-section" id="footer-topic-quiz">Interactive Quiz</a></li>
+                        <li><a href="passwords.html#mfa-section" id="footer-topic-mfa">Multi-Factor Auth</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" id="footer-col-disclaimer">
+                    <h4>Disclaimer</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">This website is designed for educational purposes only. The information provided is intended to promote general cybersecurity awareness and online safety hygiene.</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copy">&copy; 2026 Cyber Shield. Built for educational awareness.</div>
+                <div class="footer-bottom-links">
+                    <a href="#" id="footer-privacy">Privacy Policy</a>
+                    <a href="#" id="footer-terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script File -->
+    <script src="js/script.js"></script>
+</body>
+</html>

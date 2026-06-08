@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Cyber Threats - Cyber Shield</title>
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Discover common cyber threats such as malware, spyware, ransomware, social engineering, and identity theft. Learn how to protect your devices.">
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="nav-logo">
+                <i class="fa-solid fa-shield-halved logo-shield"></i>
+                <div class="logo-text">Cyber<span>Shield</span></div>
+            </a>
+            
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li class="nav-item"><a href="index.html" id="link-home">Home</a></li>
+                <li class="nav-item active"><a href="threats.html" id="link-threats">Threats</a></li>
+                <li class="nav-item"><a href="passwords.html" id="link-passwords">Passwords</a></li>
+                <li class="nav-item"><a href="phishing.html" id="link-phishing">Phishing</a></li>
+                <li class="nav-item"><a href="contact.html" id="link-contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Title banner -->
+    <section class="section" style="padding-top: 140px; padding-bottom: 40px; background: rgba(5, 8, 20, 0.4);">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 0;">
+                <h1 class="section-title">Common Cyber Threats</h1>
+                <p class="section-subtitle">Understanding the weapons of digital attackers is the first step toward building effective defenses.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Threats Grid Section -->
+    <section class="section" id="threats-showcase" style="padding-top: 40px;">
+        <div class="container">
+            <div class="threat-cards-grid">
+                
+                <!-- Malware Card -->
+                <div class="glass-card threat-card" id="malware">
+                    <span class="threat-card-badge">Severe</span>
+                    <div class="threat-card-header">
+                        <div class="threat-icon-box">
+                            <i class="fa-solid fa-virus"></i>
+                        </div>
+                        <h3>Malware</h3>
+                    </div>
+                    <div class="threat-card-details">
+                        <p><strong>Malicious Software</strong> is a blanket term for any code designed to infect, damage, or gain unauthorized access to computer systems, servers, or networks.</p>
+                        <h4>How it Spreads:</h4>
+                        <p style="font-size: 0.9rem; margin-bottom: 15px;">Typically downloaded through email attachments, suspicious links, cracked software files, or compromised USB drives.</p>
+                        <h4>Core Protections:</h4>
+                        <ul>
+                            <li>Install reputable anti-virus or anti-malware software.</li>
+                            <li>Never download attachments from unknown senders.</li>
+                            <li>Keep operating systems and applications updated regularly.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Ransomware Card -->
+                <div class="glass-card threat-card" id="ransomware">
+                    <span class="threat-card-badge" style="background: rgba(255, 23, 68, 0.15); border-color: rgba(255, 23, 68, 0.4);">Critical</span>
+                    <div class="threat-card-header">
+                        <div class="threat-icon-box" style="background: rgba(255, 23, 68, 0.1); border-color: rgba(255, 23, 68, 0.2); color: var(--color-danger);">
+                            <i class="fa-solid fa-user-lock"></i>
+                        </div>
+                        <h3>Ransomware</h3>
+                    </div>
+                    <div class="threat-card-details">
+                        <p>A sophisticated class of malware that encrypts files on a device, rendering them useless, and then demands a payout (ransom) in exchange for the decryption key.</p>
+                        <h4>How it Spreads:</h4>
+                        <p style="font-size: 0.9rem; margin-bottom: 15px;">Phishing emails, security vulnerabilities, or infected torrent sites. Once activated, it quickly locks down all local and network drives.</p>
+                        <h4>Core Protections:</h4>
+                        <ul>
+                            <li>Keep regular, offline backups of your critical data.</li>
+                            <li>Avoid enabling macros in office documents sent via email.</li>
+                            <li>Never pay the ransom—there is no guarantee files will be recovered.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Spyware Card -->
+                <div class="glass-card threat-card" id="spyware">
+                    <span class="threat-card-badge">Moderate</span>
+                    <div class="threat-card-header">
+                        <div class="threat-icon-box">
+                            <i class="fa-solid fa-user-secret"></i>
+                        </div>
+                        <h3>Spyware</h3>
+                    </div>
+                    <div class="threat-card-details">
+                        <p>Malicious software designed to run silently in the background, harvesting keypresses, browser history, passwords, and sensitive system settings without consent.</p>
+                        <h4>How it Spreads:</h4>
+                        <p style="font-size: 0.9rem; margin-bottom: 15px;">Bundled with free software downloads, fake security scan notifications, or embedded in malicious advertisements (malvertising).</p>
+                        <h4>Core Protections:</h4>
+                        <ul>
+                            <li>Only download files and applications from trusted sources.</li>
+                            <li>Use browser ad-blockers and privacy extensions.</li>
+                            <li>Review browser extensions and disable those you don't recognize.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Social Engineering Card -->
+                <div class="glass-card threat-card" id="social-engineering">
+                    <span class="threat-card-badge" style="background: rgba(255, 23, 68, 0.15); border-color: rgba(255, 23, 68, 0.4);">Critical</span>
+                    <div class="threat-card-header">
+                        <div class="threat-icon-box" style="background: rgba(0, 229, 255, 0.1); border-color: rgba(0, 229, 255, 0.2); color: var(--neon-blue);">
+                            <i class="fa-solid fa-mask"></i>
+                        </div>
+                        <h3>Social Engineering</h3>
+                    </div>
+                    <div class="threat-card-details">
+                        <p>The art of manipulating people into performing actions or divulging confidential data. Rather than hacking systems, attackers exploit human psychology (trust, fear, urgency).</p>
+                        <h4>How it Spreads:</h4>
+                        <p style="font-size: 0.9rem; margin-bottom: 15px;">Phone calls (Vishing), text messages (Smishing), email spoofing, or fake profiles posing as technical support, executives, or banking agents.</p>
+                        <h4>Core Protections:</h4>
+                        <ul>
+                            <li>Be skeptical of unsolicited contact requesting private info.</li>
+                            <li>Verify identities through independent, trusted channels.</li>
+                            <li>Slow down—urgency and fear are the primary tools of scammers.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Identity Theft Card -->
+                <div class="glass-card threat-card" id="identity-theft">
+                    <span class="threat-card-badge">Severe</span>
+                    <div class="threat-card-header">
+                        <div class="threat-icon-box" style="background: rgba(189, 0, 255, 0.1); border-color: rgba(189, 0, 255, 0.2); color: var(--neon-purple);">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h3>Identity Theft</h3>
+                    </div>
+                    <div class="threat-card-details">
+                        <p>When an unauthorized person acquires your personally identifiable information (PII) like Social Security numbers, date of birth, or bank details to commit fraud in your name.</p>
+                        <h4>How it Spreads:</h4>
+                        <p style="font-size: 0.9rem; margin-bottom: 15px;">Credential harvesting, phishing scams, data breaches of large entities, physical mail theft, or tracing discarded tax/financial forms.</p>
+                        <h4>Core Protections:</h4>
+                        <ul>
+                            <li>Use secure shredded bins for all physical financial paper.</li>
+                            <li>Regularly monitor bank statements and credit scores.</li>
+                            <li>Freeze your credit report if you suspect details were leaked.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Summary/Educational Card -->
+                <div class="glass-card threat-card" id="threat-summary" style="background: linear-gradient(135deg, rgba(13, 27, 56, 0.5) 0%, rgba(189, 0, 255, 0.05) 100%);">
+                    <div class="threat-card-header">
+                        <div class="threat-icon-box" style="background: rgba(0, 229, 255, 0.1); border-color: var(--neon-blue); color: var(--neon-blue);">
+                            <img src="images/threat-icon.png" alt="Threat Icon logo">
+                        </div>
+                        <h3>Protect Your Systems</h3>
+                    </div>
+                    <div class="threat-card-details">
+                        <p style="margin-bottom: 20px;">Threat vectors are evolving daily, but standard protective measures cut out over 90% of cyber risk. Continue your education to secure your passwords and recognize phishing schemes.</p>
+                        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+                            <a href="passwords.html" class="btn btn-primary" id="threats-btn-next">Next: Password Security <i class="fa-solid fa-lock"></i></a>
+                            <a href="phishing.html" class="btn btn-secondary" id="threats-btn-quiz">Recognize Phishing <i class="fa-solid fa-envelope-open-text"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand" id="footer-brand">
+                    <h3>Cyber<span>Shield</span></h3>
+                    <p>Building digital resilience through beginner-friendly, high-impact cybersecurity education.</p>
+                    <div class="footer-status-box" id="system-status-container">
+                        <div class="status-indicator">
+                            <span class="status-pulse-dot"></span>
+                            System Status: Secure
+                        </div>
+                        <div class="footer-status-desc">All safety modules are updated with current 2026 intelligence guidelines.</div>
+                    </div>
+                </div>
+                
+                <div class="footer-col" id="footer-col-nav">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" id="footer-link-home">Home</a></li>
+                        <li><a href="threats.html" id="footer-link-threats">Threats Module</a></li>
+                        <li><a href="passwords.html" id="footer-link-passwords">Passwords Module</a></li>
+                        <li><a href="phishing.html" id="footer-link-phishing">Phishing Module</a></li>
+                        <li><a href="contact.html" id="footer-link-contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" id="footer-col-topics">
+                    <h4>Key Topics</h4>
+                    <ul class="footer-links">
+                        <li><a href="threats.html#malware" id="footer-topic-malware">Malware & Ransomware</a></li>
+                        <li><a href="passwords.html#checker-section" id="footer-topic-checker">Password Checker</a></li>
+                        <li><a href="phishing.html#quiz-section" id="footer-topic-quiz">Interactive Quiz</a></li>
+                        <li><a href="passwords.html#mfa-section" id="footer-topic-mfa">Multi-Factor Auth</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" id="footer-col-disclaimer">
+                    <h4>Disclaimer</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">This website is designed for educational purposes only. The information provided is intended to promote general cybersecurity awareness and online safety hygiene.</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copy">&copy; 2026 Cyber Shield. Built for educational awareness.</div>
+                <div class="footer-bottom-links">
+                    <a href="#" id="footer-privacy">Privacy Policy</a>
+                    <a href="#" id="footer-terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script File -->
+    <script src="js/script.js"></script>
+</body>
+</html>

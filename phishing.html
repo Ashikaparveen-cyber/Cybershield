@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Awareness & Interactive Quiz - Cyber Shield</title>
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Learn what phishing, smishing, and social engineering are. Inspect real mockups of fraudulent emails and take our interactive phishing quiz.">
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Embedded styling for the email and SMS simulator components */
+        .email-simulator {
+            background: #0b0f19;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            color: #334155;
+            overflow: hidden;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+        .email-sim-header {
+            background: #1e293b;
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            font-size: 0.85rem;
+        }
+        .email-sim-row {
+            margin-bottom: 6px;
+        }
+        .email-sim-label {
+            color: #64748b;
+            display: inline-block;
+            width: 55px;
+            font-weight: bold;
+        }
+        .email-sim-badge-red {
+            border: 1px dashed var(--color-danger);
+            color: #ff3d00;
+            padding: 1px 4px;
+            border-radius: 3px;
+            cursor: help;
+            position: relative;
+            display: inline-block;
+        }
+        .email-sim-body {
+            background: #ffffff;
+            padding: 24px;
+            color: #1e293b;
+            font-size: 0.95rem;
+        }
+        .email-sim-cta {
+            display: inline-block;
+            background: #0284c7;
+            color: #ffffff !important;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 15px 0;
+            text-decoration: none;
+        }
+        
+        .sms-simulator {
+            max-width: 320px;
+            background: #111827;
+            border: 1px solid #374151;
+            border-radius: 24px;
+            padding: 16px;
+            margin: 20px auto;
+            position: relative;
+        }
+        .sms-sim-screen {
+            background: #000000;
+            border-radius: 16px;
+            padding: 12px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .sms-sim-header {
+            color: #9ca3af;
+            text-align: center;
+            font-size: 0.75rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #1f2937;
+            padding-bottom: 8px;
+        }
+        .sms-bubble {
+            background: #1f2937;
+            color: #f3f4f6;
+            border-radius: 18px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            max-width: 85%;
+            line-height: 1.4;
+            align-self: flex-start;
+            position: relative;
+            margin-bottom: 8px;
+        }
+        .sms-bubble span.highlight-alert {
+            color: #fca5a5;
+            text-decoration: underline;
+            cursor: help;
+        }
+        .sms-timestamp {
+            font-size: 0.65rem;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="nav-logo">
+                <i class="fa-solid fa-shield-halved logo-shield"></i>
+                <div class="logo-text">Cyber<span>Shield</span></div>
+            </a>
+            
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li class="nav-item"><a href="index.html" id="link-home">Home</a></li>
+                <li class="nav-item"><a href="threats.html" id="link-threats">Threats</a></li>
+                <li class="nav-item"><a href="passwords.html" id="link-passwords">Passwords</a></li>
+                <li class="nav-item active"><a href="phishing.html" id="link-phishing">Phishing</a></li>
+                <li class="nav-item"><a href="contact.html" id="link-contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Title Banner -->
+    <section class="section" style="padding-top: 140px; padding-bottom: 40px; background: rgba(5, 8, 20, 0.4);">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 0;">
+                <h1 class="section-title">Phishing Awareness</h1>
+                <p class="section-subtitle">Scammers mimic the organizations you trust to steal your keys. Learn to spot the hook.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content & Quiz Grid Layout -->
+    <section class="section" style="padding-top: 40px;">
+        <div class="container">
+            <div class="phishing-grid">
+                
+                <!-- Left side: Educational content -->
+                <div style="display: flex; flex-direction: column; gap: 30px;">
+                    
+                    <!-- What is phishing box -->
+                    <div class="glass-card" id="card-phishing-intro">
+                        <div class="threat-card-header">
+                            <div class="nav-card-icon" style="background: rgba(189, 0, 255, 0.08); border-color: rgba(189, 0, 255, 0.2); color: var(--neon-purple);">
+                                <img src="images/phishing-icon.png" alt="Phishing Icon">
+                            </div>
+                            <h3>What is Phishing?</h3>
+                        </div>
+                        <p style="margin-bottom: 15px;">Phishing is a type of cyber attack where scammers send fraudulent messages designed to trick you into revealing sensitive information—like credit card details, usernames, passwords, or bank data.</p>
+                        <p>Unlike software vulnerabilities, phishing exploits **human vulnerabilities**. By creating artificial urgency, fear, or excitement, attackers convince users to bypass security protocols.</p>
+                    </div>
+
+                    <!-- Email Phishing Mockup -->
+                    <div class="glass-card" id="card-email-phishing">
+                        <div class="threat-card-header">
+                            <div class="threat-icon-box">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <h3>Deconstructing a Phishing Email</h3>
+                        </div>
+                        <p style="margin-bottom: 12px; font-size: 0.95rem;">Hover or click on the dashed red boxes below to examine the classic warning signs of a scam email:</p>
+                        
+                        <div class="email-simulator">
+                            <div class="email-sim-header">
+                                <div class="email-sim-row">
+                                    <span class="email-sim-label">From:</span> 
+                                    Netflix Security &lt;<span class="email-sim-badge-red" title="Fake Domain: Legitimate companies send mail from their official domain (netflix.com), not random subdomains or free email services.">support@netflix-update-billing.info</span>&gt;
+                                </div>
+                                <div class="email-sim-row">
+                                    <span class="email-sim-label">Subject:</span> 
+                                    <span class="email-sim-badge-red" title="Artificial Urgency: Forcing immediate action prevents you from thinking logically or verifying authenticity.">CRITICAL: Account suspension in 24 hours!</span>
+                                </div>
+                                <div class="email-sim-row">
+                                    <span class="email-sim-label">To:</span> undisclosed-recipients:;
+                                </div>
+                            </div>
+                            <div class="email-sim-body">
+                                <p style="margin-bottom: 12px;">Dear <span class="email-sim-badge-red" title="Generic Greetings: Scam emails are often sent in bulk and use generic titles instead of your real name.">Valued Customer</span>,</p>
+                                <p style="margin-bottom: 12px;">We were unable to process your monthly subscription fee. To prevent immediate suspension of your streaming services, you must click the link below to confirm your login credentials and billing details.</p>
+                                <center>
+                                    <a href="#" class="email-sim-cta" onclick="event.preventDefault(); alert('WARNING: In a real attack, this link would lead to a cloned login page designed to steal your credentials.');" title="Suspicious Link: If you hover over this button in a browser, it points to netflix-update-billing.info, NOT netflix.com.">Update Billing Info Now</a>
+                                </center>
+                                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 15px;">Thank you,<br>The Netflix Support Team</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smishing simulator block -->
+                    <div class="glass-card" id="card-smishing">
+                        <div class="threat-card-header">
+                            <div class="threat-icon-box" style="background: rgba(0, 229, 255, 0.1); border-color: rgba(0, 229, 255, 0.2); color: var(--neon-blue);">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <h3>SMS Phishing (Smishing)</h3>
+                        </div>
+                        <p style="margin-bottom: 12px;">Phishing over SMS texts is called <strong>Smishing</strong>. Scammers capitalize on mobile users being highly responsive and frequently distracted.</p>
+                        
+                        <div class="sms-simulator">
+                            <div class="sms-sim-screen">
+                                <div class="sms-sim-header">
+                                    <i class="fa-solid fa-user-shield"></i> +1 (800) 902-3841
+                                </div>
+                                <div class="sms-timestamp">Today 12:43 PM</div>
+                                <div class="sms-bubble">
+                                    [ALERT] Your bank card has been suspended due to suspicious activity. Please click <span class="sms-bubble span.highlight-alert" title="Malicious Link: Banks will never send you a text with a raw, random link to reactivate your accounts.">http://chase-security-verify.net</span> to authorize verification immediately.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p style="font-size: 0.9rem; color: var(--text-muted); text-align: center; margin-top: 10px;">Note the spoofed sender number, spelling shortcuts, and unsecured HTTP link pointing to a generic domain.</p>
+                    </div>
+
+                    <!-- Fake Website Detection Tips -->
+                    <div class="glass-card" id="card-website-detection">
+                        <div class="threat-card-header">
+                            <div class="threat-icon-box">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <h3>How to Detect Fake Websites</h3>
+                        </div>
+                        <ul class="bullet-list">
+                            <li><strong>Inspect the Address Bar:</strong> Double-check the spelling of the domain. Attackers use look-alike domains (e.g., <code>paypa1.com</code> instead of <code>paypal.com</code>).</li>
+                            <li><strong>HTTPS is Not Enough:</strong> The lock icon (HTTPS) simply means the connection is encrypted, not that the website owner is legitimate. Scammers can get free security certificates too.</li>
+                            <li><strong>Look for Broken Elements:</strong> Poor grammar, distorted logos, low-quality images, or inactive links on the rest of the page are massive red flags of cloned template sites.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right side: Interactive Quiz -->
+                <div class="glass-card quiz-container" id="quiz-section" style="position: sticky; top: 110px;">
+                    <div class="quiz-header">
+                        <span class="quiz-title"><i class="fa-solid fa-graduation-cap" style="color: var(--neon-blue); margin-right: 8px;"></i> Phishing IQ Test</span>
+                        <span class="quiz-progress" id="quiz-progress-text">Question 1 of 5</span>
+                    </div>
+                    
+                    <div id="quiz-active-area">
+                        <div class="quiz-card" id="quiz-card">
+                            <div class="quiz-question" id="quiz-question-text">
+                                <!-- Question text injected here -->
+                            </div>
+                            
+                            <div class="quiz-scenario-box" id="quiz-scenario" style="display: none;">
+                                <!-- Scenario mockup injected here -->
+                            </div>
+                            
+                            <div class="quiz-options" id="quiz-options-container">
+                                <!-- Option buttons injected here -->
+                            </div>
+                            
+                            <div class="quiz-explanation" id="quiz-explanation-box">
+                                <!-- Explanation text injected here -->
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-footer">
+                            <button type="button" class="btn btn-primary" id="quiz-next-btn" style="display: none;">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div id="quiz-results-area" style="display: none;">
+                        <div class="quiz-results-screen">
+                            <div class="results-badge-icon" id="results-badge-icon">
+                                🎖️
+                            </div>
+                            <h3 class="results-score-text">Your Score: <span id="results-score-num">0</span> / 5</h3>
+                            <h4 id="results-badge-name" style="color: var(--neon-blue); font-size: 1.3rem; margin-bottom: 12px;">Novice Guard</h4>
+                            <p class="results-feedback-desc" id="results-feedback-desc">
+                                Good attempt! With a bit more attention to indicators, you will be able to spot phishing hooks easily.
+                            </p>
+                            <button type="button" class="btn btn-primary" id="quiz-restart-btn">Restart Quiz <i class="fa-solid fa-rotate-left"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand" id="footer-brand">
+                    <h3>Cyber<span>Shield</span></h3>
+                    <p>Building digital resilience through beginner-friendly, high-impact cybersecurity education.</p>
+                    <div class="footer-status-box" id="system-status-container">
+                        <div class="status-indicator">
+                            <span class="status-pulse-dot"></span>
+                            System Status: Secure
+                        </div>
+                        <div class="footer-status-desc">All safety modules are updated with current 2026 intelligence guidelines.</div>
+                    </div>
+                </div>
+                
+                <div class="footer-col" id="footer-col-nav">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" id="footer-link-home">Home</a></li>
+                        <li><a href="threats.html" id="footer-link-threats">Threats Module</a></li>
+                        <li><a href="passwords.html" id="footer-link-passwords">Passwords Module</a></li>
+                        <li><a href="phishing.html" id="footer-link-phishing">Phishing Module</a></li>
+                        <li><a href="contact.html" id="footer-link-contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" id="footer-col-topics">
+                    <h4>Key Topics</h4>
+                    <ul class="footer-links">
+                        <li><a href="threats.html#malware" id="footer-topic-malware">Malware & Ransomware</a></li>
+                        <li><a href="passwords.html#checker-section" id="footer-topic-checker">Password Checker</a></li>
+                        <li><a href="phishing.html#quiz-section" id="footer-topic-quiz">Interactive Quiz</a></li>
+                        <li><a href="passwords.html#mfa-section" id="footer-topic-mfa">Multi-Factor Auth</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" id="footer-col-disclaimer">
+                    <h4>Disclaimer</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">This website is designed for educational purposes only. The information provided is intended to promote general cybersecurity awareness and online safety hygiene.</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copy">&copy; 2026 Cyber Shield. Built for educational awareness.</div>
+                <div class="footer-bottom-links">
+                    <a href="#" id="footer-privacy">Privacy Policy</a>
+                    <a href="#" id="footer-terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script File -->
+    <script src="js/script.js"></script>
+</body>
+</html>
